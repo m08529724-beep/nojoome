@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>نجوم حمودي ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: radial-gradient(circle at top, #281447 0%, #140926 55%, #090412 100%);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            overflow-x: hidden;
+        }
+
+        .counter {
+            font-size: 20px;
+            font-weight: 800;
+            color: #ffd166;
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .stars-ring {
+            position: relative;
+            width: 300px;
+            height: 270px;
+            margin: 0 auto 22px;
+        }
+
+        .star-btn {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: none;
+            background: transparent;
+            font-size: 38px;
+            line-height: 1;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            color: rgba(255, 255, 255, 0.28);
+            filter: grayscale(100%) brightness(0.8);
+            transition: transform 0.25s ease, filter 0.25s ease, color 0.25s ease;
+        }
+
+        .star-btn.lit {
+            color: #ffd166;
+            filter: none;
+            text-shadow: 0 0 14px rgba(255, 209, 102, 0.95), 0 0 28px rgba(255, 183, 3, 0.65);
+            transform: translate(-50%, -50%) scale(1.12);
+        }
+
+        .star-btn:active {
+            transform: translate(-50%, -50%) scale(0.95);
+        }
+
+        .quote-box {
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .quote-main {
+            font-size: 21px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.7;
+        }
+
+        .quote-sub {
+            font-size: 16px;
+            color: #e8d8ff;
+            line-height: 1.7;
+        }
+
+        .final-line {
+            font-size: 20px;
+            font-weight: 800;
+            color: #ffccd5;
+            margin-top: 6px;
+        }
+
+        .choices {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+
+        .choice-btn {
+            background: linear-gradient(135deg, #f4c44e, #d99b26);
+            color: #1c0f2e;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 999px;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(244, 196, 78, 0.35);
+            transition: transform 0.2s ease;
+        }
+
+        .choice-btn:active {
+            transform: scale(0.96);
+        }
+
+        .reply-box {
+            margin-top: 18px;
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffd166;
+            min-height: 28px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="counter" id="counter">0 من 10</div>
+
+    <div class="stars-ring" id="starsRing"></div>
+
+    <div class="quote-box">
+        <div class="quote-main" id="quoteText">دوس على النجوم واحدة واحدة يا حمودي ✨</div>
+        <div class="quote-sub" id="quoteSub">كل نجمة فيها كلمة من قلبي ليك</div>
+        <div class="final-line" id="finalLine"></div>
+    </div>
+
+    <div class="choices" id="choicesBox" style="display: none;">
+        <button class="choice-btn" onclick="answerLove('أكيد')">أكيد</button>
+        <button class="choice-btn" onclick="answerLove('طبعًا')">طبعًا</button>
+    </div>
+
+    <div class="reply-box" id="replyBox"></div>
+
+    <script>
+        // عدّلي الجمل العشر بتوع النجوم من هنا بس 👇
+        const starMessages = [
+            { main: "أول نجمة: بحب وجودك في حياتي ♥️🎀 🤍", sub: "وجودك احسن واحن حاجه في حياتي " },
+            { main: "تاني نجمة: ضحكتك بتصلّح أي يوم صعب", sub: "ربنا ما يحرمني من صوتك أبدًا" },
+            { main: "تالت نجمة: إنت سندي وقت كل زحمة", sub: "جنبك بحس إن الدنيا أهدى" },
+            { main: "رابع نجمة: كلامك دايمًا بيطمني", sub: "حتى في أقل رسالة بتفرق معايا" },
+            { main: "معاك بحس إني في بيتي", sub: "ولو الزمن رجع، هختارك تاني" },
+            { main: "سادس نجمة: حبك كبر جوايا من غير حدود", sub: "كل يوم بلاقيلك مكان أعمق" },
+            { main: "سابع نجمة: صبرك واحتوائك ليا بالدنيا", sub: "شكرًا إنك دايمًا فاهمني" },
+            { main: "تامن نجمة: أحلامي بقت أحلى بيك", sub: "نفسي نكمل كل خطوة سوا" },
+            { main: "تاسع نجمة: يا حمودي يا أغلى الناس", sub: "مفيش حد يملى مكانك في قلبي" },
+            { main: "عاشر نجمة: سنة جديدة وإحنا مع بعض", sub: "وإن شاء الله نفضل طول العمر سوا ∞" }
+        ];
+
+        const finalChoiceText = "من بين كل النجوم، اخترتك إنت ❤️";
+
+        const positions = [
+            { x: 50, y: 10 },
+            { x: 74, y: 18 },
+            { x: 89, y: 40 },
+            { x: 85, y: 67 },
+            { x: 66, y: 86 },
+            { x: 34, y: 86 },
+            { x: 15, y: 67 },
+            { x: 11, y: 40 },
+            { x: 26, y: 18 },
+            { x: 50, y: 34 }
+        ];
+
+        const ring = document.getElementById("starsRing");
+        const counterEl = document.getElementById("counter");
+        const quoteTextEl = document.getElementById("quoteText");
+        const quoteSubEl = document.getElementById("quoteSub");
+        const finalLineEl = document.getElementById("finalLine");
+        const choicesBoxEl = document.getElementById("choicesBox");
+        const replyBoxEl = document.getElementById("replyBox");
+
+        const litStars = new Set();
+
+        positions.forEach((pos, index) => {
+            const btn = document.createElement("button");
+            btn.className = "star-btn";
+            btn.innerHTML = "★";
+            btn.style.left = pos.x + "%";
+            btn.style.top = pos.y + "%";
+            btn.setAttribute("aria-label", `نجمة ${index + 1}`);
+
+            btn.addEventListener("click", () => {
+                litStars.add(index);
+                btn.classList.add("lit");
+
+                const msg = starMessages[index];
+                quoteTextEl.textContent = msg.main;
+                quoteSubEl.textContent = msg.sub;
+                counterEl.textContent = `${litStars.size} من 10`;
+
+                if (litStars.size === starMessages.length) {
+                    finalLineEl.textContent = finalChoiceText;
+                    choicesBoxEl.style.display = "flex";
+                }
+            });
+
+            ring.appendChild(btn);
+        });
+
+        function answerLove(choice) {
+            replyBoxEl.textContent = `${choice} يا حمودي، ربنا يخليك ليا العمر كله ♥️`;
+        }
+    </script>
+</body>
+</html>
